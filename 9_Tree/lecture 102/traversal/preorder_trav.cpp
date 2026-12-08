@@ -34,15 +34,15 @@ Node *binaryTree(vector<int> &arr, int &index)
   return temp;
 }
 
-//preorder:- NLR
+// preorder:- NLR
 void preOrder(Node *root)
 {
   if (root == NULL)
     return;
 
-  cout << root->data << " ";  //node
-  preOrder(root->left);       //left
-  preOrder(root->right);      //right
+  cout << root->data << " "; // node
+  preOrder(root->left);      // left
+  preOrder(root->right);     // right
 }
 
 int main()

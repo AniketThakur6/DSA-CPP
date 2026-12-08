@@ -17,7 +17,6 @@ public:
 
 Node *binaryTree(vector<int> &arr, int &index)
 {
-
   if (arr[index] == -1)
   {
     index++;
@@ -26,13 +25,29 @@ Node *binaryTree(vector<int> &arr, int &index)
 
   Node *temp = new Node(arr[index++]);
 
-  // left child
+  // left
   temp->left = binaryTree(arr, index);
 
-  // right child
+  // right
   temp->right = binaryTree(arr, index);
 
   return temp;
+}
+
+void countLeaf(Node *root, int &count)
+{
+  // if tree dont exist
+  if (!root)
+    return;
+
+  if (!root->left && !root->right)
+  {
+    count++;
+    return;
+  }
+
+  countLeaf(root->left, count);
+  countLeaf(root->right, count);
 }
 
 int main()
@@ -40,12 +55,15 @@ int main()
   vector<int> arr = {
       1,
       2,
+      3, -1, -1,
       4, -1, -1,
-      5, -1, -1,
-      3,
+      5,
       6, -1, -1,
       7, -1, -1};
-  int index =0;    
+  int index = 0;
   Node *root = binaryTree(arr, index);
-  
+
+  int count = 0;
+  countLeaf(root, count);
+  cout << "Total size of Tree: " << count;
 }
