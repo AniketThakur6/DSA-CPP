@@ -40,36 +40,57 @@ Node *binaryTree(vector<int> &arr, int &index)
 vector<int> postorder(Node *root)
 {
   vector<int> ans;
- 
-  // this is NRL reverse of LRN (postorder)
-  while(root){
 
-    //if right dont exist
-    if(!root->right){
+  // NRL = Node -> Right -> Left
+  while (root)
+  {
+    // 1) RIGHT DOESN'T EXIST
+    if (!root->right)
+    {
+      // -> Note down the data
       ans.push_back(root->data);
-      root=root->left;
+
+      // -> Move to LEFT
+      root = root->left;
     }
-    else{
 
-      Node* curr = root->right;
+    // 2) RIGHT EXISTS
+    else
+    {
+      // Find the LEFTMOST node in RIGHT subtree
+      Node *curr = root->right;
 
-      while(curr->left && curr->left != root)
-      curr = curr->left;
+      while (curr->left && curr->left != root)
+        curr = curr->left;
 
-      // if right subtree is not traversed
-      if(curr->left==NULL){
+      // A) RIGHT SUBTREE NOT TRAVERSED
+      if (curr->left == NULL)
+      {
+        // -> Note down the data
         ans.push_back(root->data);
+
+        // -> Create the link (thread)
         curr->left = root;
-        root=root->right;
+
+        // -> Move to RIGHT
+        root = root->right;
       }
-      else{
+
+      // B) RIGHT SUBTREE ALREADY TRAVERSED
+      else
+      {
+        // -> Remove the link (thread)
         curr->left = NULL;
-        root=root->left;
+
+        // -> Move to LEFT
+        root = root->left;
       }
     }
   }
-  
-  reverse(ans.begin(),ans.end());
+
+  // 3) REVERSE THE ANSWER
+  // NRL -> LRN (Actual Postorder)
+  reverse(ans.begin(), ans.end());
 
   return ans;
 }
