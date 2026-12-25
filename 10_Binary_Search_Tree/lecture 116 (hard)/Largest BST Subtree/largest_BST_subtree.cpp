@@ -133,7 +133,7 @@ int main()
   int index = 0;
   Node *root = buildTree(arr, index);
 
-    cout << "Largest BST Size: " << largestBst(root);
+  cout << "Largest BST Size: " << largestBst(root);
 
   return 0;
 }
