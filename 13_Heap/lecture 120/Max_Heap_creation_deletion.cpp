@@ -28,6 +28,7 @@ public:
     int index = size;
     size++;
 
+    // Step-UP
     while (index > 0 && arr[index] > arr[(index - 1) / 2])
     {
       swap(arr[index], arr[(index - 1) / 2]);
